@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Business Analytics Dashboard</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#f0f4f8;
+      color:#222;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar{
+      width:100%;
+      background:linear-gradient(135deg,#195bd5,#2653a1);
+      padding:18px 50px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .logo{
+      color:white;
+      font-size:28px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      width:0%;
+      height:2px;
+      left:0;
+      bottom:-5px;
+      background: white;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    /* ================= HERO SECTION ================= */
+
+    .hero{
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      height:320px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color: white;
+      padding:20px;
+    }
+
+    .hero-content h1{
+      font-size:48px;
+      margin-bottom:15px;
+      font-weight:700;
+    }
+
+    .hero-content p{
+      font-size:18px;
+      opacity:0.9;
+      max-width:700px;
+      margin:auto;
+    }
+
+    /* ================= DASHBOARD ================= */
+
+    .dashboard{
+      max-width:1300px;
+      margin:50px auto;
+      padding:20px;
+    }
+
+    .dashboard-title{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .dashboard-title h2{
+      font-size:36px;
+      color:#1e3c72;
+      margin-bottom:10px;
+    }
+
+    .dashboard-title p{
+      color:#666;
+      font-size:16px;
+    }
+
+    /* ================= CHART GRID ================= */
+
+    .chart-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+      gap:30px;
+    }
+
+    .chart-card{
+      background:white;
+      border-radius:18px;
+      padding:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.3s ease;
+    }
+
+    .chart-card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    .chart-card h3{
+      margin-bottom:20px;
+      color:#1e3c72;
+      font-size:22px;
+      text-align:center;
+    }
+
+    canvas{
+      width:100% !important;
+      height:320px !important;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      margin-top:60px;
+      background:#1e3c72;
+      color:white;
+      text-align:center;
+      padding:20px;
+      font-size:15px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:768px){
+
+      .navbar{
+        flex-direction:column;
+        gap:15px;
+        padding:20px;
+      }
+
+      .hero-content h1{
+        font-size:34px;
+      }
+
+      .hero-content p{
+        font-size:15px;
+      }
+
+      .dashboard-title h2{
+        font-size:28px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <nav class="navbar">
+
+    <div class="logo">
+      AnalyticsPro
+    </div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Dashboard</a>
+      <a href="#">Reports</a>
+      <a href="#">Contact</a>
+    </div>
+
+  </nav>
+
+  <!-- ================= HERO SECTION ================= -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Business Analytics Dashboard</h1>
+
+      <p>
+        Monitor revenue, expenses, and profit trends using modern and
+        interactive data visualizations.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+
+  <section class="dashboard">
+
+    <div class="dashboard-title">
+
+      <h2>Financial Overview</h2>
+
+      <p>
+        Interactive data visualization for monthly business performance
+      </p>
+
+    </div>
+
+    <div class="chart-grid">
+
+      <!-- LINE CHART -->
+
+      <div class="chart-card">
+
+        <h3>Line Chart Analysis</h3>
+
+        <canvas id="myChart1"></canvas>
+
+      </div>
+
+      <!-- BAR CHART -->
+
+      <div class="chart-card">
+
+        <h3>Revenue Comparison</h3>
+
+        <canvas id="myChart2"></canvas>
+
+      </div>
+
+      <!-- PIE CHART -->
+
+      <div class="chart-card">
+
+        <h3>Revenue Distribution</h3>
+
+        <canvas id="myChart3"></canvas>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    © 2026 AnalyticsPro Dashboard | Designed with HTML, CSS & Chart.js
+
+  </footer>
+
+  <script>
+
+    const ctx1 = document.getElementById('myChart1');
+    const ctx2 = document.getElementById('myChart2');
+    const ctx3 = document.getElementById('myChart3');
+
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+
+    const revenue = [50000, 60000, 55000, 70000, 75000, 80000];
+
+    const expenses = [30000, 35000, 32000, 40000, 42000, 45000];
+
+    const profit = [20000, 25000, 23000, 30000, 33000, 35000];
+
+    // ================= LINE CHART =================
+
+    new Chart(ctx1, {
+
+      type: 'line',
+
+      data: {
+
+        labels: months,
+
+        datasets: [
+
+          {
+            label: 'Revenue',
+            data: revenue,
+            borderColor: 'blue',
+            backgroundColor: 'rgba(0,0,255,0.1)',
+            fill: false,
+            tension: 0.4
+          },
+
+          {
+            label: 'Expenses',
+            data: expenses,
+            borderColor: 'red',
+            backgroundColor: 'rgba(255,0,0,0.1)',
+            fill: false,
+            tension: 0.4
+          },
+
+          {
+            label: 'Profit',
+            data: profit,
+            borderColor: 'green',
+            backgroundColor: 'rgba(0,255,0,0.1)',
+            fill: false,
+            tension: 0.4
+          }
+
+        ]
+
+      },
+
+      options: {
+
+        responsive: true,
+
+        plugins: {
+
+          legend: {
+
+            position: 'bottom'
+
+          }
+
+        }
+
+      }
+
+    });
+
+    // ================= BAR CHART =================
+
+    new Chart(ctx2, {
+
+      type: 'bar',
+
+      data: {
+
+        labels: months,
+
+        datasets: [
+
+          {
+            label: 'Revenue',
+            data: revenue,
+            backgroundColor: 'blue',
+            borderRadius: 8
+          }
+
+        ]
+
+      },
+
+      options: {
+
+        responsive: true,
+
+        plugins: {
+
+          legend: {
+
+            position: 'bottom'
+
+          }
+
+        }
+
+      }
+
+    });
+
+    // ================= PIE CHART =================
+
+    new Chart(ctx3, {
+
+      type: 'pie',
+
+      data: {
+
+        labels: [
+
+          'Reinvestment 40%',
+          'Salary 35%',
+          'Miscelleneous 25%'
+
+        ],
+
+        datasets: [
+
+          {
+            data: [40, 35, 25],
+            backgroundColor: ['blue', 'red', 'green']
+          }
+
+        ]
+
+      },
+
+      options: {
+
+        responsive: true,
+
+        plugins: {
+
+          legend: {
+
+            position: 'bottom'
+
+          }
+
+        }
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
+```
